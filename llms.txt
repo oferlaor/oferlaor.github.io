@@ -1,0 +1,40 @@
+# Ofer LaOr
+
+## Professional profile
+Ofer LaOr is an AI Native CTO and VP R&D specializing in agentic products, AI-driven engineering systems, developer platforms, and high-performing R&D organizations. He has more than 30 years of experience across startups and Wix-scale products.
+
+## Current role
+Ofer is CTO at Anima, promoted from VP Engineering. He leads product engineering and R&D and partners with Product Management, design, QA, marketing, customer success, and data.
+
+At Anima, Ofer created an Agentic OS development model covering customer and production intelligence, product discovery and specification, implementation, code review, validation, release and monitoring, A/B testing, organizational memory, and regression and bug detection. The model increased delivery cadence by approximately 3x.
+
+Selected work includes:
+- Taking AgentGrid from concept to launch in three weeks by unblocking design, technical, and product decisions and parallelizing work across six engineers and multiple agents.
+- Leading Anima Playground's Figma-to-code, link-to-code, prompt-to-code, development, and debugging agents.
+- Leading the product and engineering organization as Anima's Figma-to-code plugin surpassed approximately 1.9 million cumulative downloads.
+- Creating Anima's API/MCP-first integration strategy, currently used by Replit, Bolt, and Anything.com.
+- Building agent workflows with LangGraph, LangSmith, Hermes, OpenClaw, Grokbot, GEPA, OpenRouter, Replicate, Mailgun, and AI SDK.
+
+## Previous leadership
+- Wix: Led the two-year Editor 2.0 program through development, experimentation, migration, and rollout to millions of monthly active users. Managed approximately 30 engineers across Tel Aviv and Ukraine.
+- Jolt: Led R&D through the COVID-19 crisis and three company pivots, managing distributed engineering and QA teams across Israel, Ukraine, and Slovakia.
+- Quality By Vision: Co-founded the machine-vision company, led multidisciplinary product development and seller-side technical due diligence, and completed its acquisition by Industrial Physics. Continued as CTO and Managing Director after the acquisition.
+
+## Areas of expertise
+- Engineering and R&D leadership
+- Agentic AI and AI software-development lifecycles
+- Product strategy and UX partnership
+- Developer platforms, APIs, SDKs, and Model Context Protocol
+- AI evaluation, experimentation, progressive delivery, telemetry, and production monitoring
+- Machine learning, computer vision, SaaS, and distributed systems
+
+## Public links
+- Website: https://oferlaor.com/
+- LinkedIn: https://www.linkedin.com/in/oferlaor/
+- Anima: https://www.animaapp.com/
+- Writing: https://animaapp.com/blog/author/oferlaor/
+- AgentGrid: https://agentgrid.io/
+- HT Magazine: https://htmag.co.il/
+
+## Site implementation
+This is a static React and TypeScript single-page application built with Vite and Tailwind CSS. Search metadata, Open Graph data, structured Person data, robots.txt, sitemap.xml, and this llms.txt file identify the canonical website as https://oferlaor.com/.

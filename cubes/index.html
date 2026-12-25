@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cube Physics</title>
+<meta name="description" content="Cube Physics is a 3D gravity puzzle for iPhone and iPad, built for iPhone Duo. Clear glowing color groups, tilt to choose where the cubes fall. No ads, no account; only anonymous diagnostic data.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Cube Physics">
+<meta property="og:description" content="Dismantle a glowing cube, one color group at a time. Built for iPhone Duo.">
+<meta property="og:image" content="https://oferlaor.com/cubes/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#04060c;--panel:#0b1020;--line:rgba(233,244,255,.10);
+  --ink:#e9f4ff;--muted:#9fb0c8;--accent:#5accee;--amber:#ffb938;
+  --red:#ff4a4a;--green:#2ee86a;--blue:#3f7dff;--yellow:#ffd23f;
+  --display:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--void)}
+body{margin:0;color:var(--ink);font:400 17px/1.6 var(--body);background:
+  radial-gradient(1200px 700px at 80% -10%,rgba(90,60,200,.22),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(40,120,220,.14),transparent 60%),var(--void);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;gap:12px;padding:22px 0}
+header.top img{width:40px;height:40px;border-radius:10px}
+header.top b{font:700 20px var(--display);letter-spacing:.01em}
+header.top nav{margin-left:auto;display:flex;gap:20px;font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase}
+header.top nav a{color:var(--muted);text-decoration:none}
+header.top nav a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:40px 0 72px}
+.eyebrow{font:600 13px var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:700 clamp(44px,7vw,80px)/1 var(--display);margin:0 0 20px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:20px;color:var(--muted);max-width:34ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font:700 14px var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.btn.pri{background:var(--accent);color:#04121a;box-shadow:0 0 30px rgba(90,204,238,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.hero-media{position:relative;min-width:0}
+.hero-media .duo{width:100%;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(90,120,255,.15);display:block}
+.hero-media .tall{position:absolute;right:-18px;bottom:-40px;width:34%;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.7)}
+
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,185,56,.45);color:var(--amber);font:600 12px var(--display);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(30px,4.2vw,44px)/1.1 var(--display);margin:0 0 14px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 36px}
+
+.duo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}
+.card h3{font:700 19px var(--display);margin:0 0 8px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.card .k{font:700 12px var(--display);letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;display:block}
+
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.steps b{font:700 13px var(--display);letter-spacing:.2em;color:var(--accent);text-transform:uppercase;padding-top:3px}
+.steps span{color:var(--muted)}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.shots img{width:100%;border-radius:24px;border:1px solid var(--line);display:block}
+
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rules .card p+p{margin-top:10px}
+
+.privacy-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:32px;border-radius:24px;border:1px solid rgba(46,232,106,.35);background:linear-gradient(135deg,rgba(46,232,106,.08),rgba(90,204,238,.04))}
+.shield{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(46,232,106,.14);color:var(--green)}
+.privacy-box h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:8px}
+.privacy-box p{margin:0;color:var(--muted)}
+.privacy-box ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+
+.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:rgba(255,255,255,.02)}
+details+details{margin-top:12px}
+summary{cursor:pointer;font:600 17px var(--display)}
+details p{color:var(--muted);margin:10px 0 0}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 24px}
+footer a{color:var(--muted)}
+
+@media (max-width:860px){
+  .hero,.how,.support{grid-template-columns:minmax(0,1fr)}
+  .duo-grid,.rules{grid-template-columns:minmax(0,1fr)}
+  .hero-media .tall{right:8px;bottom:-28px;width:30%}
+  header.top nav{display:none}
+  .hero{padding-bottom:64px}
+}
+@media (max-width:520px){
+  .steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .privacy-box{grid-template-columns:minmax(0,1fr)}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="img/icon.png" alt="">
+    <b>Cube Physics</b>
+    <nav><a href="#duo">iPhone Duo</a><a href="#how">How to play</a><a href="#privacy">Privacy</a><a href="#support">Support</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Spatial gravity puzzle</p>
+      <h1>Dismantle a <span>glowing cube</span>.</h1>
+      <p class="lede">Clear one color group at a time, and watch gravity reshape everything that's left. Tilt your phone to decide which way it falls.</p>
+      <div class="cta">
+        <a class="btn pri" href="#" aria-disabled="true" title="App Store link coming soon">Coming soon to the App Store</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <p class="note">Free for iPhone and iPad. No ads, no account.</p>
+    </div>
+    <div class="hero-media">
+      <img class="duo" src="img/duo-open.jpg" alt="Cube Physics running full screen on the unfolded iPhone Duo, a large glowing cube of red, green, blue, yellow and white blocks">
+      <video class="tall" src="img/clip-tall.mp4" autoplay muted loop playsinline aria-label="Short clip of cubes being cleared and falling"></video>
+    </div>
+  </div>
+</div>
+
+<section id="duo">
+  <div class="wrap">
+    <span class="badge">Built for iPhone Duo</span>
+    <h2>One game, two screens.</h2>
+    <p class="sub">Cube Physics was designed from the start for iPhone Duo. It adapts the moment you fold or unfold, and it plays just as well on every other iPhone and iPad.</p>
+    <div class="duo-grid">
+      <div class="card"><span class="k">Unfolded</span><h3>Fills the big screen</h3><p>Open the Duo and the cube spreads across the whole inner display, in whichever orientation you're holding it.</p></div>
+      <div class="card"><span class="k">Folded</span><h3>Pocket mode</h3><p>Close it and keep playing on the cover screen in portrait. Your run carries straight on.</p></div>
+      <div class="card"><span class="k">Tilt</span><h3>Gravity that knows the panel</h3><p>Tilt gravity is tuned for each screen, so "down" is always the edge you'd expect, folded or open.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap how">
+    <div>
+      <h2>How to play</h2>
+      <p class="sub">Everything happens with one or two fingers. Cubes never move on their own: only a clear sets them falling, so take your time.</p>
+      <ul class="steps">
+        <li><b>Orbit</b><span>Drag anywhere to turn the cube. Flick to send it spinning.</span></li>
+        <li><b>Turn</b><span>Twist two fingers to roll the view around the screen.</span></li>
+        <li><b>Zoom</b><span>Pinch to get closer. One finger only ever rotates. Tap Recenter to reset.</span></li>
+        <li><b>Clear</b><span>Tap a connected group of one color to preview its size and score. Tap it again, or the glowing arrow at the bottom, to shatter it. The arrow works even after you spin the group out of view.</span></li>
+        <li><b>Gravity</b><span>After each clear, the cubes above the gap fall toward "down". On a phone, down is wherever you tilt it. Lay it flat and they fall into the screen.</span></li>
+        <li><b>Powers</b><span>Clear a big group to charge a blast, a huge one to charge a black hole. A blast blows up a white group and everything touching it; a black hole swallows its surroundings and pulls the rest inward. Using one spends both.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="img/phone-preview.jpg" alt="A highlighted group of green cubes with its size and score, tap to clear">
+      <img src="img/phone-reshaped.jpg" alt="The cube after a few clears, with columns of blocks that have dropped into the gaps">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The rules, in full</h2>
+    <p class="sub">Simple to start, surprisingly deep once gravity gets involved.</p>
+    <div class="rules">
+      <div class="card"><span class="k">Groups</span><h3>Clear what touches</h3><p>A group is every cube of the same color connected face to face. Any group of two or more can be cleared.</p><p>Bigger groups score much more than the same cubes cleared in pieces, so it pays to grow groups before you pop them.</p></div>
+      <div class="card"><span class="k">Gravity</span><h3>Every move reshapes the board</h3><p>When a group shatters, everything resting on it drops in the current gravity direction. Colors that were apart can land together and form a new, larger group.</p><p>Changing the tilt between moves lets you steer where the cubes fall next.</p></div>
+      <div class="card"><span class="k">Levels</span><h3>Bigger cubes, more colors</h3><p>Level 1 is a 4 by 4 by 4 cube in three colors. Each level grows the cube and adds colors, all the way to dense multi-color challenges.</p><p>You can start a new run from any level you've unlocked.</p></div>
+      <div class="card"><span class="k">Help</span><h3>Undo, calibrate, relax</h3><p>Undo takes back a clear when gravity surprises you. Instant mode skips the preview tap for fast play.</p><p>If tilt ever feels wrong, Check gravity and Recalibrate in the menu fix it in a few seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="privacy-box">
+      <div class="shield" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <h2>No ads. No account. Nothing personal.</h2>
+        <p>Cube Physics doesn't collect or share any personal information, and there's no account to create. It sends anonymous diagnostic data, such as levels played, scores, settings and device model, so we can see where the game is too hard or too easy.</p>
+        <ul>
+          <li>Your settings, best score and saved run stay on your device.</li>
+          <li>The motion sensor is used only to decide which way the cubes fall, live on your device.</li>
+          <li>No advertising and no tracking across other apps. Turn the diagnostic data off any time in the menu: Share anonymous stats.</li>
+        </ul>
+        <p style="margin-top:12px"><a href="privacy.html">Read the full privacy policy</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap support">
+    <div>
+      <h2>Support</h2>
+      <p class="sub">Questions, bug reports or ideas? Email <a href="mailto:oferlaor@gmail.com">oferlaor@gmail.com</a> and I'll get back to you.</p>
+    </div>
+    <div>
+      <details><summary>The cubes fall the wrong way</summary><p>Open the menu, tap Check gravity and follow the prompt, or hold the device upright and tap Recalibrate. On a large screen you can also switch Large-screen gravity to Screen bottom.</p></details>
+      <details><summary>Can I turn off tilt?</summary><p>Yes. Set Tilt gravity to Off in the menu and the cubes always fall toward the bottom of the screen.</p></details>
+      <details><summary>Will I lose my progress?</summary><p>Your saved run and best score are kept on your device. Deleting the app removes them, since nothing is stored online.</p></details>
+      <details><summary>Does it work on iPad and other iPhones?</summary><p>Yes. Cube Physics runs on any iPhone or iPad with iOS 26 or later. It was tuned for iPhone Duo, but plays the same everywhere.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>&copy; 2026 Ofer LaOr</span>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="mailto:oferlaor@gmail.com">Contact</a>
+    <a href="https://oferlaor.com">oferlaor.com</a>
+  </footer>
+</div>
+</body>
+</html>
