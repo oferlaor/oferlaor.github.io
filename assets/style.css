@@ -139,16 +139,18 @@ section[id] { scroll-margin-top: 60px; }
 .hero-content {
   position: relative;
   min-height: calc(100vh - 76px);
+  min-height: calc(100svh - 76px);
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   align-items: center;
   color: #fff;
   text-align: center;
-  padding: 0 16px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .55);
+  padding: 24px 16px clamp(40px, 8vh, 88px);
 }
 .hero-title {
-  margin-top: min(788px, calc(100vh - 180px));
-  min-height: 92px;
+  margin: 0;
   max-width: 980px;
   font-family: var(--font-display);
   font-weight: 700;
@@ -159,7 +161,7 @@ section[id] { scroll-margin-top: 60px; }
 }
 .hero-subtitle {
   max-width: 568px;
-  margin-bottom: min(46px, 5vh);
+  margin: 8px 0 0;
   font-size: 20px;
   letter-spacing: 2.9px;
 }
