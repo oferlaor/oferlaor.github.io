@@ -116,16 +116,24 @@ section[id] { scroll-margin-top: 60px; }
   object-fit: cover;
   object-position: center top;
 }
-/* Wide screens: show the whole square portrait, fading into black at the sides */
+/* Wide screens: show the photo at hero height, over a blurred copy of itself */
 @media (min-aspect-ratio: 1/1) {
+  .hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    background: url("ofer-laor.jpg") center / cover;
+    filter: blur(28px) brightness(0.7);
+  }
   .hero-bg img {
     display: block;
+    position: relative;
     width: auto;
     max-width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1333 / 1500;
     margin: 0 auto;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
   }
 }
 .hero-content {
