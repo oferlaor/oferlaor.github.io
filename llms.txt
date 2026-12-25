@@ -1,7 +1,7 @@
 # Ofer LaOr
 
 ## Professional profile
-Ofer LaOr is an AI Native CTO and VP R&D specializing in agentic products, AI-driven engineering systems, developer platforms, and high-performing R&D organizations. He has more than 30 years of experience across startups and Wix-scale products.
+Ofer LaOr is an AI Native CTO and VP Engineering specializing in agentic products, AI-driven engineering systems, developer platforms, and high-performing R&D organizations. He has more than 30 years of experience across startups and Wix-scale products.
 
 ## Current role
 Ofer is CTO at Anima, promoted from VP Engineering. He leads product engineering and R&D and partners with Product Management, design, QA, marketing, customer success, and data.
